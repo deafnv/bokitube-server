@@ -1,3 +1,25 @@
+/* HIDE Name Color button - aggressive CSS */
+.btn-success,
+button.btn-success,
+.btn[style*="background"][style*="green"],
+.btn[style*="background"][style*="#28a745"],
+.btn[style*="background"][style*="#28A745"],
+button[style*="green"],
+#chatheader .btn-success,
+#usercount ~ button,
+#usercount ~ .btn,
+#usercount + button,
+#usercount + .btn {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    position: absolute !important;
+    left: -99999px !important;
+    pointer-events: none !important;
+}
+
 /* Global scrollbar styling */
 ::-webkit-scrollbar {
     width: 8px;
@@ -12,35 +34,41 @@
     background-color: rgba(26,26,26,1);
 }
 
-/* Track */
 ::-webkit-scrollbar-track {
     border-radius: 4px;
     background: var(--primarycolor);
 }
 
-/* Handle */
 ::-webkit-scrollbar-thumb {
     border-radius: 10px;
     background: #686868;
 }
 
-/* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
     background: #555; 
 }
 
-/* Font Settings for all text */
 * {
     font-size: 102%;
     font-family: "Quicksand", "Ubuntu", Verdana, Tahoma, sans-serif;
 }
 
-#wrap {
-    padding: 0;
-}
-
-#drinkbarwrap, #resizewrap {
-    display: none;
+#wrap { padding: 0; }
+/* Hide ALL resize-related elements from Cytube and jQuery UI */
+#drinkbarwrap, #resizewrap, #videoResize, .column-resize, .ui-resizable-handle,
+.resize-handle, .resizer, .gutter, .splitter, #sizerbar, #column-resize-handle,
+[class*="resize"]:not(body):not(html), [id*="resize"]:not(#chatline),
+[class*="Resize"], [id*="Resize"], [class*="splitter"], [class*="gutter"] {
+    display: none !important;
+    width: 0 !important;
+    max-width: 0 !important;
+    min-width: 0 !important;
+    height: 0 !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    left: -9999px !important;
 }
 
 #chatwrap > .profile-box {
@@ -72,28 +100,18 @@ div#chanjs-allow-prompt {
     transform: translate(-50%,-50%);
 }
 
-#chanjs-allow-prompt > button.close {
-    display: none;
-}
+#chanjs-allow-prompt > button.close { display: none; }
+#mainpage { padding-top: 50px; }
 
-#mainpage {
-    padding-top: 50px;
-}
-
-/* Top navbar styling */
-.navbar {
-    border: none;
-}
+.navbar { border: none; }
 
 .navbar-inverse .navbar-collapse, .navbar-inverse .navbar-form, .navbar-header {
     background: var(--primarycolor);
 }
 
-.navbar-inverse .navbar-brand {
-    letter-spacing: 4px;
-}
+.navbar-inverse .navbar-brand { letter-spacing: 4px; }
 
-.navbar-inverse .navbar-brand:focus, .navbar-inverse .navbar-brand:hover, .navbar-inverse .navbar-brand{
+.navbar-inverse .navbar-brand:focus, .navbar-inverse .navbar-brand:hover, .navbar-inverse .navbar-brand {
     color: #cee8ff;
 }
 
@@ -109,19 +127,11 @@ div#chanjs-allow-prompt {
     background-color: var(--tertiarycolor) !important;
 }
 
-.navbar-nav>li:hover {
-    background-image: var(--tertiarycolor) !important;
-}
+.navbar-nav>li:hover { background-image: var(--tertiarycolor) !important; }
+.nav > li > a:focus, .nav > li > a:hover { background-color: var(--tertiarycolor) !important; }
 
-.nav > li > a:focus, .nav > li > a:hover {
-    background-color: var(--tertiarycolor) !important;
-}
+#content-wrap { display: grid; }
 
-#content-wrap {
-    display: grid;
-}
-
-/* Note: I think the scrollbar is included in viewport width setting, so the left content overflows if scrollbar styling is enabled */
 #leftcontent {
     width: var(--leftcontentvw);
     background-image: var(--bgimageurl);
@@ -129,10 +139,7 @@ div#chanjs-allow-prompt {
     background-attachment: fixed;
 }
 
-/* Shows poll modal on top of video */
-#pollwrap {
-    position: absolute;
-}
+#pollwrap { position: absolute; }
 
 .poll-menu {
     position: absolute;
@@ -148,10 +155,7 @@ div#chanjs-allow-prompt {
     -webkit-backdrop-filter: blur(3.8px);
 }
 
-.well.active {
-    position: absolute;
-    z-index: 1020;
-}
+.well.active { position: absolute; z-index: 1020; }
 
 #video-container {
     display: flex;
@@ -162,18 +166,10 @@ div#chanjs-allow-prompt {
     background-color: black;
 }
 
-#videowrap {
-    width: 100%;
-    padding: 0;
-}
+#videowrap { width: 100%; padding: 0; }
+div.embed-responsive * { max-height: calc(100vh - 50px); }
 
-div.embed-responsive * {
-    max-height: calc(100vh - 50px);
-}
-
-/* MOTD glass styling */
 #motdwrap {
-    /* From https://css.glass */
     background: rgba(28, 30, 34, 0.75);
     border-radius: 16px;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
@@ -182,24 +178,10 @@ div.embed-responsive * {
     border: 1px solid rgba(28, 30, 34, 0.34);
 }
 
-#motdrow {
-    padding-top: 15px;
-}
-
-.row {
-    margin-left: 60px;
-    margin-right: 50px;
-}
-
-#announcements {
-    height: 0;
-    margin-top: 15px;
-}
-
-/* PLaylist and controls positioning */
-#controlsrow {
-    margin-left: 75px;
-}
+#motdrow { padding-top: 15px; }
+.row { margin-left: 60px; margin-right: 50px; }
+#announcements { height: 0; margin-top: 15px; }
+#controlsrow { margin-left: 75px; }
 
 #rightcontrols {
     display: flex;
@@ -208,17 +190,9 @@ div.embed-responsive * {
     width: 99% !important;
 }
 
-#playlistrow {
-    margin-left: initial;
-}
-
-#playlistrow ::before {
-    display: initial;
-}
-
-#rightpane {
-    width: var(--leftcontentvw);
-}
+#playlistrow { margin-left: initial; }
+#playlistrow ::before { display: initial; }
+#rightpane { width: var(--leftcontentvw); }
 
 #rightcontent {
     display: flex;
@@ -230,19 +204,9 @@ div.embed-responsive * {
     right: 0;
 }
 
-#chatheader {
-    background-color: var(--primarycolor);
-    border-radius: unset;
-}
-
-#chatheader .label {
-    height: unset;
-}
-
-/* Video title styling */
-.currenttitlewrap {
-    overflow: hidden;
-}
+#chatheader { background-color: var(--primarycolor); border-radius: unset; }
+#chatheader .label { height: unset; }
+.currenttitlewrap { overflow: hidden; }
 
 #videowrap-header {
     display: flex;
@@ -253,18 +217,9 @@ div.embed-responsive * {
     border-radius: 0;
 }
 
-#currenttitle {
-    overflow-x: hidden;
-    overflow-y: scroll;
-    max-height: 40px;
-}
+#currenttitle { overflow-x: hidden; overflow-y: scroll; max-height: 40px; }
+#usercount { padding-left: 20px; pointer-events: none; }
 
-#usercount {
-    padding-left: 20px;
-    pointer-events: none;
-}
-
-/* Show users horizontally and show scrollbar only for this element if overflowing */
 #userlist {
     height: 30px !important;
     min-height: 30px;
@@ -277,25 +232,11 @@ div.embed-responsive * {
     background-color: var(--primarycolor);
 }
 
-#userlist::-webkit-scrollbar {
-    display: block;
-}
+#userlist::-webkit-scrollbar { display: block; }
+#userlist, #messagebuffer, #chatheader, #videowrap-header { border: initial; }
+.userlist_item { display: flex; padding-left: 15px; padding-top: 3px; }
+.userlist_owner { font-size: small; }
 
-#userlist, #messagebuffer, #chatheader, #videowrap-header{
-    border: initial;
-}
-
-.userlist_item {
-    display: flex;
-    padding-left: 15px;
-    padding-top: 3px;
-}
-
-.userlist_owner {
-    font-size: small;
-}
-
-/* Chat display size and styling */
 #messagebuffer {
     height: unset !important;
     flex-grow: 1;
@@ -306,67 +247,32 @@ div.embed-responsive * {
 
 #messagebuffer > div {
     position: relative;
-    border-radius: 0.5rem;
-    padding: 0.2rem;
-    padding-right: 5rem;
-    margin-bottom: 10px;
+    border-radius: 0.25rem;
+    padding: 0.15rem 0.3rem;
+    padding-right: 4rem;
+    margin-bottom: 4px;
 }
 
-#messagebuffer > div:last-child {
-    padding-bottom: 0;
-    margin-bottom: 1.25rem;
-}
-
-/* Chat messages styling */
-.server-whisper {
-    padding-left: 100px;
-    padding-bottom: 0px;
-}
-
-.server-msg-disconnect, .server-msg-reconnect{
-    padding-bottom: 0px !important;
-    border-radius: 6px;
-}
-
-.label {
-    display: flex;
-}
-
-.username {
-    display: flex;
-}
+#messagebuffer > div:last-child { padding-bottom: 0; margin-bottom: 0.5rem; }
+.server-whisper { padding-left: 100px; padding-bottom: 0px; }
+.server-msg-disconnect, .server-msg-reconnect { padding-bottom: 0px !important; border-radius: 6px; }
+.label { display: flex; }
+.username { display: flex; }
 
 .timestamp {
     position: absolute;
-    top: 0.6rem;
-    right: 0;
-    color: rgb(143, 143, 143);
+    top: 0.15rem;
+    right: 0.3rem;
+    color: rgb(120, 120, 120);
+    font-size: 11px;
     visibility: visible;
 }
 
-.channel-emote {
-    max-width: 80px;
-    max-height: 80px;
-}
-
-.emote-big {
-    max-width: 120px;
-    max-height: 120px;
-}
-
-.emote-big > img {
-    max-width: -webkit-fill-available;
-    max-height: -webkit-fill-available;
-}
-
-.nick-highlight {
-    border-radius: 8px;
-}
-
-/* Chat enter message box styling */
-#rightcontent > form {
-    background-color: var(--primarycolor);
-}
+.channel-emote { height: 80px; max-width: 200px; object-fit: contain; }
+.emote-big { max-width: 120px; max-height: 120px; }
+.emote-big > img { max-width: -webkit-fill-available; max-height: -webkit-fill-available; }
+.nick-highlight { border-radius: 8px; }
+#rightcontent > form { background-color: var(--primarycolor); }
 
 #chatline {
     height: 3.6rem;
@@ -376,191 +282,100 @@ div.embed-responsive * {
     resize: none;
 }
 
-#chatline::placeholder {
-    font-style: italic;
-    opacity: .5;
-    color: grey;
-}
+#chatline::placeholder { font-style: italic; opacity: .5; color: grey; }
+.form-control { border: initial; border-radius: 8px; }
 
-.form-control {
-    border: initial;
-    border-radius: 8px;
-}
-
-/* Buttons styling */
 #leftcontrols {
     background-color: var(--primarycolor);
     display: flex;
-    padding: 6px;
-    min-height: 42px;
-    width: inherit;
-    min-width: inherit;
-}
-
-.btn {
-    background-image: none;
-    background-color: var(--tertiarycolor);
-}
-
-.btn:hover {
-    filter: brightness(0.5);
-    /* Theres a better way to apply the opacity filter with this, but it cant work for now
-    -webkit-backdrop-filter: opacity(0.5);
-    backdrop-filter: opacity(0.5);
-    */
-}
-
-.btn-danger {
-    color: #fff;
-    background-color: #ee5f5b;
-}
-
-.btn-danger:hover {
-    filter: brightness(0.5);
-}
-
-#jump-btn {
-    color: white;
-}
-
-#newpollbtn {
-    display: flex;
-    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 3px;
+    padding: 6px 8px;
+    height: auto;
+    min-height: 36px;
+    width: 100%;
+    box-sizing: border-box;
     align-items: center;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-shrink: 0;
 }
 
-#emotes-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+#leftcontrols::-webkit-scrollbar {
+    display: block !important;
+    height: 6px !important;
 }
 
-#afk-btn {
-    margin-left: auto;
+/* Ensure form allows full width buttons */
+#rightcontent > form {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
 }
 
-/* Channel password */
-#needpw {
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%);
+#leftcontrols::-webkit-scrollbar-thumb {
+    background: var(--tertiarycolor);
+    border-radius: 2px;
 }
 
-#needpw input {
-    background-color: var(--secondarycolor) !important;
+#leftcontrols .btn {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 5px 10px;
+    font-size: 12px;
+    white-space: nowrap;
 }
 
-/* Footer  styling */
-.container .credit {
-    margin: 10px 0;
-    text-align: center;
-}
+.btn { background-image: none; background-color: var(--tertiarycolor); }
+.btn:hover { filter: brightness(0.5); }
+.btn-danger { color: #fff; background-color: #ee5f5b; }
+.btn-danger:hover { filter: brightness(0.5); }
+#jump-btn { color: white; }
+#newpollbtn { display: flex; justify-content: center; align-items: center; }
+#emotes-btn { display: flex; justify-content: center; align-items: center; }
+#favorites-btn { display: flex; justify-content: center; align-items: center; }
+#font-tags-btn { display: flex; justify-content: center; align-items: center; }
+#afk-btn { margin-left: auto; }
 
-.text-muted {
-    color: #7a8288;
-}
+#needpw { top: 50% !important; left: 50% !important; transform: translate(-50%, -50%); }
+#needpw input { background-color: var(--secondarycolor) !important; }
 
-#footer {
-    font-size: 11px;
-}
+.container .credit { margin: 10px 0; text-align: center; }
+.text-muted { color: #7a8288; }
+#footer { font-size: 11px; }
 
-/* Fix video clipping on rightcontent min-width */
 @media only screen and (max-width: 1264px) {
-    #leftcontent{
-        width: calc(100vw - 273px);
-    }
+    #leftcontent { width: calc(100vw - 273px); }
 }
 
-/* Add media query for smaller screens */
 @media only screen and (max-width: 768px) {
-    /* Disappear unnecessary chat elements when screen gets too short */
     @media only screen and (max-height: 560px) {
-        #userlist, #chatheader {
-            display: none;
-        }
+        #userlist, #chatheader { display: none; }
     }
-
     @media only screen and (max-height: 900px) {
-        #currenttitlewrap {
-            display: none;
-        }
+        #currenttitlewrap { display: none; }
     }
-
-    #leftcontent {
-        width: 100vw;
-    }
-
-    #videowrap {
-        padding-top: 0px;
-        padding-bottom: 0px;
-        margin-bottom: 0px;
-    }
-    
-    /* Not sure if theres a better way of calculating screen size to give to video and chat, but this works */
-    #video-container {
-        position: fixed;
-        height: calc(100vw / 16 * 9);
-        width: 100vw;
-        z-index: 1000;
-    }
-
-    #emotewrap {
-        position: fixed;
-        top: calc(139vw / 16 * 9) !important;
-        left: -4vw !important;
-    }
-
-    #emotespanel {
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: column;
-        z-index: 999;
-    }
-
-    #chatwrap {
-        height: 485px !important;
-        width: 100%;
-    }
-
-    #messagebuffer {
-        height: 336px !important;
-    }
-
-    
-
+    #leftcontent { width: 100vw; }
+    #videowrap { padding-top: 0px; padding-bottom: 0px; margin-bottom: 0px; }
+    #video-container { position: fixed; height: calc(100vw / 16 * 9); width: 100vw; z-index: 1000; }
+    #chatwrap { height: 485px !important; width: 100%; }
+    #messagebuffer { height: 336px !important; }
     #rightcontent {
         position: initial;
         margin-top: calc(100vw / 16 * 9);
         height: calc((var(--vh, 1vh) * 100 - 100vw / 16 * 9) - 10px);
         width: 100%;
     }
-
-    #announcements {
-        display: contents;
-    }
-
-    .row {
-        margin-left: 0px;
-        margin-right: 0px;
-    }
-
-    #controlsrow {
-        margin-left: 15px;
-        margin-right: 15px;
-    }
-
-    #playlistrow {
-        margin-right: 50px;
-    }
-
-    #rightpane {
-        width: 108%;
-    }
+    #announcements { display: contents; }
+    .row { margin-left: 0px; margin-right: 0px; }
+    #controlsrow { margin-left: 15px; margin-right: 15px; }
+    #playlistrow { margin-right: 50px; }
+    #rightpane { width: 108%; }
+    .emote-panel { width: 90vw !important; max-width: 90vw !important; left: 5vw !important; }
+    .favorites-dropdown { max-width: 90vw !important; }
 }
 
-/* The following is imported from older code with minor changes */
-
-/* Modal styling */
 .modal-body::before {
     content: "";
     background-image: var(--dialogbgimageurl);
@@ -568,115 +383,15 @@ div.embed-responsive * {
     background-repeat: no-repeat;
     background-position-y: bottom;
     position: absolute;
-    top: 0px;
-    right: 0px;
-    bottom: 0px;
-    left: 0px;
+    top: 0px; right: 0px; bottom: 0px; left: 0px;
     opacity: 0.5;
 }
-	
-.modal-backdrop.in {
-    opacity: .3
-}
 
-.tab-content > .tab-pane,
-.form-group,
-.pm-history-content {
-    position: relative;
-}
+.modal-backdrop.in { opacity: .3; }
+.tab-content > .tab-pane, .form-group, .pm-history-content { position: relative; }
+textarea.form-control { height: 500px; }
+.nick-hover { background-color: rgba(0, 0, 0, 0); }
 
-textarea.form-control {
-    height: 500px;
-}
-
-/* Queue decoration */
-/* .queue_active {
-    background-image: linear-gradient(#eba48cab, #c67148a8, #683424ad);
-    background-repeat: no-repeat
-}
-.queue_entry {
-    border-color: #053851b0;
-    background-color: #6b313d8a;
-    font-size: 75%;
-}
-.videolist {
-    background-image: url();
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center bottom;
-} */
-
-.nick-hover {
-    background-color: rgba(0, 0, 0, 0)
-}
-
-/* Styling for custom emotes panel */
-
-.emotewrap {
-    position: absolute;
-    cursor: move;
-    top: 17%;
-    left: -4%;
-}
-
-/* FIXME: Make the floating emote panel look better on mobile. */
-.ep__floating {
-    position: fixed;
-    z-index: 1020;
-    height: 28% !important;
-    overflow: scroll;
-    text-align: center;
-    width: 380px;
-    margin: 10px 20px 0 30px;
-    opacity: 1;
-    /* From https://css.glass */
-    background: rgba(0, 0, 0, 0.27);
-    border-radius: 16px;
-    border: #bbbbbb;
-    border-style: solid;
-    border-width: thin;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(3.8px);
-    -webkit-backdrop-filter: blur(3.8px);
-}
-
-.ep__fixed {
-    z-index: 1020;
-    min-height: 23% !important;
-    height: 23% !important;
-    width: 100%;
-    margin: 0;
-    overflow: scroll;
-    text-align: center;
-    border: var(--primarycolor);
-    border-style: none none solid none;
-    border-width: thick;
-    background-color: var(--secondarycolor);
-}
-
-#emotespanel img {
-    margin: 5px;
-    max-height: 50px;
-    cursor: pointer
-}
-
-#emotesbtnwrap {
-    text-align: center;
-    margin: 5px
-}
-
-#emotespanel .alert {
-    text-align: left;
-    margin: 5px -10px
-}
-
-#cs-csspreview {
-    position: absolute;
-    margin-left: 10px;
-    margin-top: 10px
-}
-
-/* Custom scrolling banner */
 .banner-slideshow {
     height: 215px;
     max-width: 100%;
@@ -685,7 +400,7 @@ textarea.form-control {
     position: relative;
     overflow: hidden;
     transform: translate3d(0, 0, 0);
-    border-color: #916907
+    border-color: #916907;
 }
 
 .banner-slideshow > div {
@@ -695,70 +410,42 @@ textarea.form-control {
     background-size: 50%;
     background-position: center;
     position: absolute;
-    top: 0;
-    left: 0;
+    top: 0; left: 0;
     height: 100%;
-    transform: translate3d(0, 0, 0)
+    transform: translate3d(0, 0, 0);
 }
 
-.banner-slideshow .mover-1 {
-    animation: moveSlideshow 20s linear infinite
-}
-
-@keyframes moveSlideshow {
-    100% {
-        transform: translateX(-50%)
-    }
-}
+.banner-slideshow .mover-1 { animation: moveSlideshow 20s linear infinite; }
+@keyframes moveSlideshow { 100% { transform: translateX(-50%); } }
 
 .autocomplete-items {
     position: absolute;
     max-height: 150px;
     overflow: scroll;
     border: 1px solid #d4d4d4;
-    border-left: none;
-    border-right: none;
-    border-bottom: none;
+    border-left: none; border-right: none; border-bottom: none;
     z-index: 99;
-    /*position the autocomplete items to be the same width as the container:*/
-    bottom: 100px;
-    left: 0;
-    right: 0;
-    /* From https://css.glass */
+    bottom: 100px; left: 0; right: 0;
     background: rgba(0, 0, 0, 0.67);
     border-style: none;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     backdrop-filter: blur(7.8px);
     -webkit-backdrop-filter: blur(7.8px);
 }
-  
+
 .autocomplete-items div {
     display: flex;
     align-items: center;
     padding: 0 10px;
     cursor: pointer;
-    background: transparent; 
+    background: transparent;
     border: none;
 }
 
-/*when hovering an item:*/
-.autocomplete-items div:hover {
-    background-color: #4a4a4a; 
-}
+.autocomplete-items div:hover { background-color: #4a4a4a; }
+#autocomplete-image { margin-left: auto; display: block; height: 42px; }
+.autocomplete-active { background-color: var(--tertiarycolor) !important; color: #ffffff; }
 
-#autocomplete-image {
-    margin-left: auto;
-    display: block;
-    height: 42px;
-}
-
-/*when navigating through the items using the arrow keys:*/
-.autocomplete-active {
-    background-color: var(--tertiarycolor) !important; 
-    color: #ffffff; 
-}
-
-/* Reply styling */
 .reply {
     position: relative;
     background-color: var(--tertiarycolor);
@@ -776,27 +463,18 @@ textarea.form-control {
     cursor: pointer;
 }
 
-.reply:hover {
-    background-color: var(--secondarycolor);
-}
-
-.reply:hover::after {
-    background-image: unset;
-}
+.reply:hover { background-color: var(--secondarycolor); }
+.reply:hover::after { background-image: unset; }
 
 .reply::after {
     content: "";
     position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    bottom: 0; left: 0; right: 0;
     height: 1rem;
     background-image: linear-gradient(to bottom, transparent, var(--tertiarycolor));
 }
 
-.reply-header {
-    font-size: small;
-}
+.reply-header { font-size: small; }
 
 .reply-msg {
     overflow: hidden;
@@ -816,8 +494,7 @@ textarea.form-control {
     align-items: center;
     justify-content: center;
     position: absolute;
-    top: 0;
-    right: 0;
+    top: 0; right: 0;
     height: 2.5rem;
     width: 2.5rem;
     background: transparent;
@@ -829,18 +506,10 @@ textarea.form-control {
     transition-duration: 75ms;
 }
 
-.reply-button:hover {
-    background-color: var(--tertiarycolor);
-}
+.reply-button:hover { background-color: var(--tertiarycolor); }
+#messagebuffer > div:hover .reply-button { visibility: visible; }
+#messagebuffer > div:not(:has(> .server-whisper)):hover .timestamp { visibility: hidden; }
 
-#messagebuffer > div:hover .reply-button {
-    visibility: visible;
-}
-
-#messagebuffer > div:not(:has(> .server-whisper)):hover .timestamp {
-    visibility: hidden;
-}
- 
 .reply-icon {
     display: block;
     height: 2.5rem;
@@ -848,4 +517,495 @@ textarea.form-control {
     background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCI+PHBhdGggZD0iTTIwIDE4di04TDYgMjRsMTQgMTR2LTguMmMxMCAwIDE3IDMuMiAyMiAxMC4yLTItMTAtOC0yMC0yMi0yMnoiIGZpbGw9IiNjMmMyYzIiLz48cGF0aCBmaWxsPSJub25lIiBkPSJNMCAwaDQ4djQ4SDB6Ii8+PC9zdmc+);
     background-size: 2.5rem 2.5rem;
     pointer-events: none;
+}
+
+/* ========== FLOATING EMOTE PANEL ========== */
+.emote-panel {
+    position: fixed;
+    z-index: 2000;
+    width: 400px;
+    max-width: 90vw;
+    height: 450px;
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    background: rgba(30, 30, 35, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow: hidden;
+}
+
+.emote-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: var(--primarycolor);
+    cursor: move;
+    user-select: none;
+}
+
+.emote-panel-title { font-weight: bold; color: white; font-size: 14px; }
+.emote-panel-controls { display: flex; gap: 8px; }
+
+.emote-panel-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.emote-panel-close:hover { background-color: rgba(255, 255, 255, 0.1); }
+
+.emote-panel-tabs {
+    display: flex;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 5px;
+    gap: 5px;
+}
+
+.emote-tab {
+    flex: 1;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.emote-tab:hover { background: rgba(255, 255, 255, 0.1); color: white; }
+.emote-tab.active { background: var(--tertiarycolor); color: white; }
+
+.emote-panel-search { padding: 8px 10px; background: rgba(0, 0, 0, 0.2); }
+
+.emote-panel-search input {
+    width: 100%;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    color: white;
+    font-size: 13px;
+}
+
+.emote-panel-search input::placeholder { color: #888; }
+.emote-panel-search input:focus { outline: none; border-color: var(--tertiarycolor); }
+
+.emote-panel-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 5px;
+}
+
+.emote-panel-body::-webkit-scrollbar { width: 8px; display: block; }
+.emote-panel-body::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); border-radius: 4px; }
+.emote-panel-body::-webkit-scrollbar-thumb { background: var(--tertiarycolor); border-radius: 4px; }
+
+.emote-panel-empty {
+    width: 100%;
+    text-align: center;
+    color: #888;
+    padding: 40px 20px;
+    font-size: 14px;
+}
+
+.emote-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.emote-item:hover { background: rgba(255, 255, 255, 0.15); transform: scale(1.05); }
+.emote-item img { max-width: 50px; max-height: 50px; object-fit: contain; }
+
+.emote-fav-btn {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: #666;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.2s;
+}
+
+.emote-item:hover .emote-fav-btn { opacity: 1; }
+.emote-fav-btn:hover { transform: scale(1.2); }
+.emote-fav-btn.favorited { color: #FFD700; background: rgba(255, 215, 0, 0.2); opacity: 1; }
+
+/* ========== FAVORITES DROPDOWN ========== */
+.favorites-dropdown {
+    position: fixed;
+    z-index: 2001;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    max-width: 320px;
+    max-height: 200px;
+    overflow-y: auto;
+    background: rgba(30, 30, 35, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.favorites-dropdown::-webkit-scrollbar { width: 6px; display: block; }
+.favorites-dropdown::-webkit-scrollbar-thumb { background: var(--tertiarycolor); border-radius: 3px; }
+
+.favorites-dropdown img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    cursor: pointer;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.favorites-dropdown img:hover { background: rgba(255, 255, 255, 0.15); transform: scale(1.1); }
+
+.favorites-empty {
+    color: #888;
+    font-size: 13px;
+    padding: 10px;
+    text-align: center;
+    width: 100%;
+}
+
+/* ========== FONT TAGS PANEL ========== */
+.font-tags-panel {
+    position: fixed;
+    z-index: 2000;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    max-width: 95vw;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    background: rgba(30, 30, 35, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.font-tags-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: var(--primarycolor);
+    color: white;
+    font-weight: bold;
+}
+
+.font-tags-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.font-tags-close:hover { background: rgba(255, 255, 255, 0.1); }
+
+.font-tags-info {
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.3);
+    font-size: 12px;
+    color: #ccc;
+}
+
+.font-tags-info p { margin: 0 0 8px 0; }
+.font-tags-info p:last-child { margin-bottom: 0; }
+.font-tags-info code { background: rgba(255, 255, 255, 0.1); padding: 2px 6px; border-radius: 4px; font-size: 11px; }
+.font-tags-note { color: #ffcc00 !important; }
+.font-tags-note a { color: #5dadec; text-decoration: underline; }
+
+.font-tags-section { padding: 12px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.font-tags-section:last-child { border-bottom: none; }
+.font-tags-section h4 { margin: 0 0 10px 0; color: #aaa; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.font-tags-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.font-tag-btn {
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.font-tag-btn:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.05); }
+
+.font-tag-btn.active {
+    background: rgba(255, 215, 0, 0.3) !important;
+    border-color: #FFD700 !important;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+.style-preview-box {
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.reset-style-btn {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 100, 100, 0.2);
+    border: 1px solid rgba(255, 100, 100, 0.4);
+    border-radius: 8px;
+    color: #ff8888;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.reset-style-btn:hover {
+    background: rgba(255, 100, 100, 0.3);
+    border-color: rgba(255, 100, 100, 0.6);
+    color: #ffaaaa;
+}
+
+.font-tags-example {
+    display: block;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    color: #5dadec;
+    font-size: 13px;
+}
+
+/* ========== FILTER INSTRUCTIONS MODAL ========== */
+.filter-instructions-modal {
+    position: fixed;
+    z-index: 3000;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.filter-instructions-content {
+    background: rgba(30, 30, 35, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-instructions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: var(--primarycolor);
+}
+
+.filter-instructions-header h2 { margin: 0; color: white; font-size: 18px; }
+
+.filter-instructions-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.filter-instructions-header button:hover { background: rgba(255, 255, 255, 0.1); }
+
+.filter-instructions-body {
+    padding: 20px;
+    overflow-y: auto;
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.filter-instructions-body p { margin: 0 0 15px 0; }
+.filter-instructions-body ol { margin: 0 0 20px 0; padding-left: 20px; }
+.filter-instructions-body li { margin-bottom: 8px; }
+
+.filter-list { overflow-x: auto; margin: 15px 0; }
+.filter-list table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.filter-list th, .filter-list td { padding: 8px 10px; text-align: left; border: 1px solid rgba(255, 255, 255, 0.2); }
+.filter-list th { background: var(--primarycolor); color: white; font-weight: bold; }
+.filter-list td { background: rgba(0, 0, 0, 0.2); font-family: monospace; font-size: 11px; word-break: break-all; }
+.filter-list tr:hover td { background: rgba(255, 255, 255, 0.05); }
+
+.filter-note {
+    background: rgba(93, 173, 236, 0.1);
+    border: 1px solid rgba(93, 173, 236, 0.3);
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 15px;
+}
+
+.filter-note code { background: rgba(255, 255, 255, 0.1); padding: 2px 6px; border-radius: 4px; }
+
+/* ========== TEXT STYLING EFFECTS FOR CHAT ========== */
+
+/* Gradient text styles */
+.text-rainbow {
+    background: linear-gradient(90deg, #ff0000, #ff7700, #ffff00, #00ff00, #0077ff, #8b00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.text-fire {
+    background: linear-gradient(90deg, #ff0000, #ff5500, #ffaa00, #ffcc00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.text-ocean {
+    background: linear-gradient(90deg, #00ffff, #0088ff, #0044aa, #002255);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.text-sunset {
+    background: linear-gradient(90deg, #ff6b6b, #ffa500, #ffdb58, #ff6b9d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.text-neon {
+    background: linear-gradient(90deg, #ff00ff, #00ffff, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.text-forest {
+    background: linear-gradient(90deg, #228b22, #32cd32, #90ee90, #006400);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.text-gold {
+    background: linear-gradient(90deg, #ffd700, #ffec8b, #daa520, #b8860b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.text-ice {
+    background: linear-gradient(90deg, #e0ffff, #87ceeb, #add8e6, #b0e0e6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Glow effects */
+.text-glow-white { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fff; }
+.text-glow-red { text-shadow: 0 0 10px #f00, 0 0 20px #f00, 0 0 30px #f00; color: #ff6666; }
+.text-glow-blue { text-shadow: 0 0 10px #00f, 0 0 20px #00f, 0 0 30px #0ff; color: #6666ff; }
+.text-glow-green { text-shadow: 0 0 10px #0f0, 0 0 20px #0f0, 0 0 30px #0f0; color: #66ff66; }
+.text-glow-gold { text-shadow: 0 0 10px #ffd700, 0 0 20px #ffa500, 0 0 30px #ff8c00; color: #ffd700; }
+.text-glow-pink { text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493, 0 0 30px #ff69b4; color: #ff69b4; }
+.text-glow-rainbow { text-shadow: 0 0 5px #f00, 0 0 10px #ff0, 0 0 15px #0f0, 0 0 20px #0ff, 0 0 25px #00f, 0 0 30px #f0f; }
+
+/* Animation effects */
+.text-shake { animation: shake 0.5s ease-in-out infinite; display: inline-block; }
+.text-pulse { animation: pulse 1s ease-in-out infinite; display: inline-block; }
+.text-bounce { animation: bounce 0.6s ease infinite; display: inline-block; }
+.text-wave { animation: wave 2s ease-in-out infinite; display: inline-block; }
+.text-flicker { animation: flicker 0.3s ease-in-out infinite; display: inline-block; }
+.text-spin { animation: spin 2s linear infinite; display: inline-block; }
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+@keyframes wave {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-3px) rotate(-2deg); }
+    75% { transform: translateY(3px) rotate(2deg); }
+}
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
